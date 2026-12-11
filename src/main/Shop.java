@@ -6,7 +6,7 @@ import model.Amount;
 import model.Client;
 import model.Employee;
 import dao.Dao;
-import dao.DaoImplFile;
+import dao.DaoImplJDBC;
 
 import java.io.File;
 import java.io.FileWriter;
@@ -24,8 +24,9 @@ public class Shop {
 //	private Sale[] sales;
 	private ArrayList<Sale> sales;
 	private int numberSales;
-	// uso ficheros para el inventario
-	private Dao dao = new DaoImplFile();
+	// antes el inventario se guardaba en ficheros y usaba DaoImplFile
+	// ahora uso DaoImplJDBC porque los productos estan en la tabla inventory de la base de datos
+	private Dao dao = new DaoImplJDBC();
 
 	final static double TAX_RATE = 1.04;
 
@@ -212,16 +213,31 @@ public class Shop {
 
 	/**
 	 * le pido el inventario al dao
+	 *
+	 * antes lo leia del fichero inputInventory.txt con DaoImplFile
+	 * ahora lo leo de la tabla inventory con DaoImplJDBC
+	 * por eso tengo que abrir la conexion antes de leer y cerrarla al acabar
 	 */
 	private void readInventory() {
-		// el dao me devuelve la lista de productos y la guardo en el inventario
+
+		// abro la conexion con la base de datos
+		dao.connect();
+
+		// el dao hace el select y me devuelve la lista de productos
 		this.inventory = dao.getInventory();
+
+		// ya tengo los productos asi que cierro la conexion
+		dao.disconnect();
+
 		this.numberProducts = inventory.size();
 		this.showInventory();
 	}
 
 	/**
-	 * le paso el inventario al dao para que lo escriba en el fichero
+	 * le paso el inventario al dao para que lo guarde
+	 *
+	 * antes se escribia en un fichero inventory_fecha.txt
+	 * ahora se guardara en la tabla historical_inventory (lo hago en la #10)
 	 *
 	 * @return true si se ha exportado bien, false si ha habido algún error
 	 */
