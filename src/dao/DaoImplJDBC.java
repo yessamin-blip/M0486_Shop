@@ -156,6 +156,44 @@ public class DaoImplJDBC implements Dao {
 	}
 
 	@Override
+	public void addProduct(Product product) {
+
+		// antes el producto nuevo solo se guardaba en la lista del inventario,
+		// ahora tambien se inserta en la tabla inventory,
+		// por eso cuando vuelva a abrir la tienda el producto sigue ahi
+
+		String query = "insert into inventory (name, wholesalerPrice, available, stock) values (?, ?, ?, ?)";
+
+		// si no hay conexion no puedo insertar nada
+		if (connection == null) {
+			return;
+		}
+
+		try (PreparedStatement ps = connection.prepareStatement(query, Statement.RETURN_GENERATED_KEYS)) {
+
+			ps.setString(1, product.getName());
+			ps.setDouble(2, product.getWholesalerPrice().getValue());
+			ps.setBoolean(3, product.isAvailable());
+			ps.setInt(4, product.getStock());
+
+			ps.executeUpdate();
+
+			// el id lo pone la tabla (auto_increment), asi que se lo copio al producto
+			// para que luego el update y el delete usen el id bueno
+			try (ResultSet rs = ps.getGeneratedKeys()) {
+				if (rs.next()) {
+					product.setId(rs.getInt(1));
+				}
+			}
+
+		} catch (SQLException e) {
+
+			// si falla el insert muestro el error
+			e.printStackTrace();
+		}
+	}
+
+	@Override
 	public ArrayList<Employee> getEmployees() throws SQLException {
 		checkConnection();
 		ArrayList<Employee> employees = new ArrayList<>();
