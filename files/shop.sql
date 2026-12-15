@@ -24,3 +24,14 @@ CREATE TABLE IF NOT EXISTS inventory (
 INSERT IGNORE INTO inventory (id, name, wholesalerPrice, available, stock) VALUES
 (1, 'Manzana', 10.00, 1, 10),
 (2, 'Fresa', 5.00, 1, 20);
+
+-- historico de exportaciones del inventario (opcion 0)
+CREATE TABLE IF NOT EXISTS historical_inventory (
+	id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+	id_product INT NOT NULL,
+	name VARCHAR(100) NOT NULL,
+	wholesalerPrice DECIMAL(10,2) NOT NULL,
+	available TINYINT(1) NOT NULL,
+	stock INT NOT NULL,
+	created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

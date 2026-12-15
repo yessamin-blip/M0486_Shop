@@ -6,6 +6,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.sql.Timestamp;
 import java.util.ArrayList;
 
 import model.Amount;
@@ -114,8 +115,44 @@ public class DaoImplJDBC implements Dao {
 
 	@Override
 	public boolean writeInventory(ArrayList<Product> inventory) {
-		// no lo uso aquí porque el inventario va en fichero, lo pongo porque lo pide la interface
-		return false;
+
+		// antes esto no hacia nada porque el inventario se exportaba a un fichero,
+		// ahora cada producto se inserta en la tabla historical_inventory,
+		// por eso cada vez que exporto se guarda una foto nueva del inventario con su fecha
+
+		String query = "insert into historical_inventory (id_product, name, wholesalerPrice, available, stock, created_at) values (?, ?, ?, ?, ?, ?)";
+
+		// si no hay conexion no puedo guardar nada
+		if (connection == null) {
+			return false;
+		}
+
+		// la misma fecha para todos los productos de esta exportacion
+		Timestamp now = new Timestamp(System.currentTimeMillis());
+
+		try (PreparedStatement ps = connection.prepareStatement(query)) {
+
+			// recorro el inventario y meto una fila por producto
+			for (Product product : inventory) {
+
+				ps.setInt(1, product.getId());
+				ps.setString(2, product.getName());
+				ps.setDouble(3, product.getWholesalerPrice().getValue());
+				ps.setBoolean(4, product.isAvailable());
+				ps.setInt(5, product.getStock());
+				ps.setTimestamp(6, now);
+
+				ps.executeUpdate();
+			}
+
+			return true;
+
+		} catch (SQLException e) {
+
+			// si falla el insert devuelvo false para que salga el mensaje de error
+			e.printStackTrace();
+			return false;
+		}
 	}
 
 	@Override

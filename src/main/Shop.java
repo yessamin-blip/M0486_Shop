@@ -237,12 +237,18 @@ public class Shop {
 	 * le paso el inventario al dao para que lo guarde
 	 *
 	 * antes se escribia en un fichero inventory_fecha.txt
-	 * ahora se guardara en la tabla historical_inventory (lo hago en la #10)
+	 * ahora se guarda en la tabla historical_inventory
 	 *
 	 * @return true si se ha exportado bien, false si ha habido algún error
 	 */
 	public boolean writeInventory() {
-		return dao.writeInventory(inventory);
+
+		// abro la conexion, guardo el inventario en la tabla y la cierro
+		dao.connect();
+		boolean exported = dao.writeInventory(inventory);
+		dao.disconnect();
+
+		return exported;
 	}
 
 	/**
