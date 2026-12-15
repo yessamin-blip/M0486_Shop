@@ -181,4 +181,9 @@ public class DaoImplFile implements Dao {
 		return null;
 	}
 
+	@Override
+	public void addProduct(Product product) {
+		// con ficheros no lo uso, lo pongo porque lo pide la interface
+	}
+
 }

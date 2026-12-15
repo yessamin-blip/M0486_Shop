@@ -21,6 +21,9 @@ public interface Dao {
 	// recibe el inventario y devuelve true si se ha guardado bien o false si ha fallado
 	public boolean writeInventory(ArrayList<Product> inventory);
 
+	// recibe un producto y lo inserta en la tabla inventory
+	public void addProduct(Product product);
+
 	// CRUD employee
 	public ArrayList<Employee> getEmployees() throws SQLException;
 
