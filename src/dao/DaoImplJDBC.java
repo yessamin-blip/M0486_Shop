@@ -200,7 +200,28 @@ public class DaoImplJDBC implements Dao {
 
 	@Override
 	public void deleteProduct(int id) {
-		// lo hago en la issue #16
+
+		// antes el producto solo se quitaba de la lista del inventario,
+		// ahora tambien se borra de la tabla inventory usando su id,
+		// por eso cuando vuelva a abrir la tienda el producto ya no sale
+
+		String query = "delete from inventory where id = ?";
+
+		// si no hay conexion no puedo borrar nada
+		if (connection == null) {
+			return;
+		}
+
+		try (PreparedStatement ps = connection.prepareStatement(query)) {
+
+			ps.setInt(1, id);
+			ps.executeUpdate();
+
+		} catch (SQLException e) {
+
+			// si falla el delete muestro el error
+			e.printStackTrace();
+		}
 	}
 
 	@Override
