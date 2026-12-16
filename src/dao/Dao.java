@@ -24,6 +24,12 @@ public interface Dao {
 	// recibe un producto y lo inserta en la tabla inventory
 	public void addProduct(Product product);
 
+	// recibe un producto y lo actualiza en la tabla inventory
+	public void updateProduct(Product product);
+
+	// recibe el id del producto y lo borra de la tabla inventory
+	public void deleteProduct(int id);
+
 	// CRUD employee
 	public ArrayList<Employee> getEmployees() throws SQLException;
 

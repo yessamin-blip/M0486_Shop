@@ -194,6 +194,16 @@ public class DaoImplJDBC implements Dao {
 	}
 
 	@Override
+	public void updateProduct(Product product) {
+		// lo hago en la issue #20
+	}
+
+	@Override
+	public void deleteProduct(int id) {
+		// lo hago en la issue #16
+	}
+
+	@Override
 	public ArrayList<Employee> getEmployees() throws SQLException {
 		checkConnection();
 		ArrayList<Employee> employees = new ArrayList<>();

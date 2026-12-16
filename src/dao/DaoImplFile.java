@@ -186,4 +186,14 @@ public class DaoImplFile implements Dao {
 		// con ficheros no lo uso, lo pongo porque lo pide la interface
 	}
 
+	@Override
+	public void updateProduct(Product product) {
+		// con ficheros no lo uso, lo pongo porque lo pide la interface
+	}
+
+	@Override
+	public void deleteProduct(int id) {
+		// con ficheros no lo uso, lo pongo porque lo pide la interface
+	}
+
 }
