@@ -195,7 +195,33 @@ public class DaoImplJDBC implements Dao {
 
 	@Override
 	public void updateProduct(Product product) {
-		// lo hago en la issue #20
+
+		// antes el cambio solo se hacia en la lista del inventario,
+		// ahora tambien se actualiza la fila de la tabla inventory con el id del producto,
+		// por eso cuando vuelva a abrir la tienda el stock nuevo sigue ahi
+
+		String query = "update inventory set name = ?, wholesalerPrice = ?, available = ?, stock = ? where id = ?";
+
+		// si no hay conexion no puedo actualizar nada
+		if (connection == null) {
+			return;
+		}
+
+		try (PreparedStatement ps = connection.prepareStatement(query)) {
+
+			ps.setString(1, product.getName());
+			ps.setDouble(2, product.getWholesalerPrice().getValue());
+			ps.setBoolean(3, product.isAvailable());
+			ps.setInt(4, product.getStock());
+			ps.setInt(5, product.getId());
+
+			ps.executeUpdate();
+
+		} catch (SQLException e) {
+
+			// si falla el update muestro el error
+			e.printStackTrace();
+		}
 	}
 
 	@Override
