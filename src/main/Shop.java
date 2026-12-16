@@ -503,12 +503,22 @@ public class Shop {
 
 	/**
 	 * add a product to inventory
-	 * 
+	 *
+	 * antes el producto solo se añadia a la lista del inventario
+	 * ahora tambien se inserta en la tabla inventory con el dao
+	 * por eso abro la conexion, lo inserto y la cierro
+	 *
 	 * @param product
 	 */
 	public void addProduct(Product product) {
 		// FIX: removed the isInventoryFull() 10-item cap (and the now-unused method) —
 		// the README documents unlimited inventory, but the check still blocked it.
+
+		// primero lo inserto en la tabla para que el producto coja el id de la tabla
+		dao.connect();
+		dao.addProduct(product);
+		dao.disconnect();
+
 		inventory.add(product);
 		numberProducts++;
 	}
