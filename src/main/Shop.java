@@ -524,6 +524,26 @@ public class Shop {
 	}
 
 	/**
+	 * delete a product from inventory
+	 *
+	 * antes el producto solo se quitaba de la lista del inventario
+	 * ahora tambien se borra de la tabla inventory con el dao
+	 * por eso abro la conexion, lo borro por su id y la cierro
+	 *
+	 * @param product
+	 */
+	public void deleteProduct(Product product) {
+
+		// primero lo borro de la tabla usando el id que tiene el producto
+		dao.connect();
+		dao.deleteProduct(product.getId());
+		dao.disconnect();
+
+		// y luego lo quito de la lista para que no salga en la tienda
+		inventory.remove(product);
+	}
+
+	/**
 	 * find product by name
 	 * 
 	 * @param product name
