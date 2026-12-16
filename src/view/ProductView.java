@@ -199,7 +199,9 @@ public class ProductView extends JDialog implements ActionListener{
 							JOptionPane.ERROR_MESSAGE);
 					
 				} else {					
-					shop.getInventory().remove(product);
+					// antes solo se quitaba de la lista, ahora llamo a shop.deleteProduct
+					// que lo borra de la tabla inventory y de la lista, asi no vuelve a salir
+					shop.deleteProduct(product);
 					JOptionPane.showMessageDialog(null, "Producto eliminado", "Information",
 							JOptionPane.INFORMATION_MESSAGE);
 					// release current screen
