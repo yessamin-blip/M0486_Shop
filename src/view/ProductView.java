@@ -182,6 +182,9 @@ public class ProductView extends JDialog implements ActionListener{
 					
 				} else {					
 					product.setStock(product.getStock() + Integer.parseInt(textFieldStock.getText()));
+					// antes el stock nuevo solo se cambiaba en la lista, ahora llamo a shop.updateProduct
+					// que lo guarda en la tabla inventory, asi no se pierde al cerrar la tienda
+					shop.updateProduct(product);
 					JOptionPane.showMessageDialog(null, "Stock actualizado ", "Information",
 							JOptionPane.INFORMATION_MESSAGE);
 					// release current screen
