@@ -544,6 +544,24 @@ public class Shop {
 	}
 
 	/**
+	 * update a product of inventory
+	 *
+	 * antes el cambio solo se hacia en el producto de la lista del inventario
+	 * ahora tambien se actualiza en la tabla inventory con el dao
+	 * por eso abro la conexion, lo actualizo por su id y la cierro
+	 *
+	 * @param product
+	 */
+	public void updateProduct(Product product) {
+
+		// el producto ya viene cambiado (por ejemplo con el stock nuevo)
+		// asi que solo tengo que guardar el cambio en la tabla
+		dao.connect();
+		dao.updateProduct(product);
+		dao.disconnect();
+	}
+
+	/**
 	 * find product by name
 	 * 
 	 * @param product name
